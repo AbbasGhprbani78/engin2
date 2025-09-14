@@ -1,3 +1,8 @@
 {
-  "Hello": "سلام"
+  "Hello": "سلام",
+  "Login": "ورود",
+  "SignUp": "ثبت نام",
+  "Upload environment": "آپلود محیط",
+  "ready environments": "محیط های آماده",
+  "User guide": "راهنمای استفاده"
 }

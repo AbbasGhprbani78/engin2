@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --color-1: "";
-  --color-2: "";
-  --color-3: "";
+  --color-1: #1f211f;
+  --color-2: #fff;
+  --color-3: #6b6b6b;
   --color-4: "";
+  --radius-10: 10px;
+  --radius-20: 20px;
 }
 @font-face {
   font-family: "Pelak";
@@ -42,19 +44,48 @@
   font-display: swap;
 }
 
+.wrapper {
+  max-width: 1903px;
+  margin: 0 auto;
+  width: 100%;
+}
+
 .font-fa {
   font-family: "Pelak", sans-serif;
 }
 
 .font-en {
-  font-family: "", sans-serif;
+  font-family: "Roboto", sans-serif;
+}
+
+.title-banner {
+  font-size: 1.25rem;
 }
 
 .title {
+  font-size: 1.5rem;
+  font-weight: bold;
 }
 
 .subtitle {
+  font-size: 1.2rem;
+  font-weight: bold;
 }
 
 .text {
+  font-size: 1rem;
+  color: var(--color-3);
+  text-align: justify;
+}
+
+.distance {
+  padding-top: 3rem;
+}
+
+@media (max-width: 768px) {
+  .title-banner {
+    font-size: 1rem;
+  }
+  .title {
+  }
 }

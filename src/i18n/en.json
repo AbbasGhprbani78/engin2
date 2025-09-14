@@ -1,3 +1,8 @@
 {
-  "Hello": "Hello"
+  "Hello": "Hello",
+  "Login": "Login",
+  "SignUp": "Sign Up",
+  "Upload environment": "Upload environment",
+  "ready environments": "ready environments",
+  "User guide": "User guide"
 }
