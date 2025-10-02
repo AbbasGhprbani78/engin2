@@ -3,6 +3,7 @@ import { useTranslation } from "../../../hook/useTranslation";
 export default function Button({
   text = "",
   icon: IconComponent = null,
+  minWidth = "auto",
   width = "",
   height = "",
   type = "button",
@@ -15,8 +16,6 @@ export default function Button({
   fontSize = "13px",
   fonticon = "20",
 }) {
-  console.log(text);
-
   const { locale } = useTranslation();
   return (
     <button
@@ -26,6 +25,7 @@ export default function Button({
       style={{
         backgroundColor: backgroundColor || "var(--color-1)",
         color: color || "var(--color-2)",
+        minWidth: minWidth,
         width: width || "auto",
         height: height || "auto",
         borderRadius: radius,
@@ -33,7 +33,7 @@ export default function Button({
       }}
       className={`flex items-center justify-center  px-4 py-2 font-semibold cursor-pointer ${
         locale === "fa" ? "font-fa" : "font-en"
-      }`}
+      } btn-font`}
     >
       {isLoading ? (
         "Loading..."
