@@ -3,6 +3,11 @@
   "Login": "ورود",
   "SignUp": "ثبت نام",
   "Upload environment": "آپلود محیط",
-  "ready environments": "محیط های آماده",
-  "User guide": "راهنمای استفاده"
+  "Ready environments": "محیط های آماده",
+  "User guide": "راهنمای استفاده",
+  "Filters": "فیلتر ها",
+  "Search": "جستجو",
+  "Wall": "دیوار",
+  "Floor": "کف",
+  "Carpet": "فرش"
 }

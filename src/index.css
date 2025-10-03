@@ -4,7 +4,7 @@
   --color-1: #1f211f;
   --color-2: #fff;
   --color-3: #6b6b6b;
-  --color-4: "";
+  --color-4: #f7f7f7;
   --radius-10: 10px;
   --radius-20: 20px;
 }
@@ -42,6 +42,19 @@
   font-weight: normal;
   font-style: normal;
   font-display: swap;
+}
+
+body {
+  font-family: "Pelak";
+  font-weight: normal;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .wrapper {
@@ -109,6 +122,10 @@
 .pre-made-text {
   font-weight: 500;
   font-size: 14px;
+}
+
+button {
+  cursor: pointer;
 }
 
 @media (max-width: 1024px) {

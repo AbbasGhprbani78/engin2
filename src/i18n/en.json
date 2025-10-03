@@ -3,6 +3,11 @@
   "Login": "Login",
   "SignUp": "Sign Up",
   "Upload environment": "Upload environment",
-  "ready environments": "ready environments",
-  "User guide": "User guide"
+  "Ready environments": "ready environments",
+  "User guide": "User guide",
+  "Filters": "Filters",
+  "Search": "Search",
+  "Wall": "Wall",
+  "Floor": "Floor",
+  "Carpet": "Carpet"
 }

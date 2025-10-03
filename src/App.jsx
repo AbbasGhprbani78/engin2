@@ -15,8 +15,8 @@ export default function App() {
     <div dir={dir} className="wrapper">
       <Header />
       {router}
-      <Menu />
-      <Footer />
+      {/* <Menu /> */}
+      {/* <Footer /> */}
     </div>
   );
 }

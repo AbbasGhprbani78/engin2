@@ -12,7 +12,7 @@ export default function Home() {
     <main className={`${locale === "fa" ? "font-fa" : "font-en"}`}>
       <HeroBanner />
       <div className="px-5 md:px-8 lg:px-12 xl:px-17">
-        <TitleHeader text={t("ready environments")} />
+        <TitleHeader text={t("Ready environments")} />
         <ReadyEnvironment />
         <VideoText />
         <TitleHeader text={t("User guide")} />
