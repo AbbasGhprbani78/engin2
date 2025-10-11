@@ -3,12 +3,20 @@ import { useTranslation } from "../../../../hook/useTranslation";
 import Button from "../../../modules/Button/Button";
 import { useRef, useState } from "react";
 import useWindowWidth from "../../../../hook/useWindowWidth";
-
+import PickerMenu from "../../../modules/PickerMenu/PickerMenu";
+import imageCompression from "browser-image-compression";
+import { uploadReadyEnvironmentImage } from "../../../../services/uploadReadyEnvironmentImage";
+import { useNavigate } from "react-router-dom";
 export default function HeroBanner() {
-  const { t, locale } = useTranslation();
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const pickerItems = [
+    { label: t("Camera"), value: "camera", icon: Camera },
+    { label: t("Gallery"), value: "gallery", icon: Gallery },
+  ];
+
   const galleryInputRef = useRef(null);
   const cameraInputRef = useRef(null);
-
   const [showPicker, setShowPicker] = useState(false);
   const windowWidth = useWindowWidth();
   const isDesktop = windowWidth >= 1025;
@@ -30,6 +38,27 @@ export default function HeroBanner() {
     }
   };
 
+  const handleFileChange = async (e) => {
+    if (e.target.files.length > 0) {
+      const selectedFile = e.target.files[0];
+      const options = {
+        maxSizeMB: 5,
+        maxWidthOrHeight: 2000,
+        useWebWorker: true,
+      };
+
+      const compressedFile = await imageCompression(selectedFile, options);
+      const reader = new FileReader();
+      reader.onload = () => {
+        const base64 = reader.result;
+
+        uploadReadyEnvironmentImage("img", base64);
+      };
+      reader.readAsDataURL(compressedFile);
+    }
+    navigate("/visualizer");
+  };
+
   return (
     <section>
       <div className="hidden md:block w-full relative hero-section">
@@ -45,8 +74,7 @@ export default function HeroBanner() {
               <img src="/images/logohero.png" className="w-full h-full" />
             </div>
             <h1 className="py-[1.3rem] lg:py-[2rem] text-[var(--color-2)] font-[500] w-1/2 text-justify title-banner">
-              دیگر حدس نزنید، با هوش مصنوعی با اطمینان انتخاب کنید. محصولات
-              مجازی را به صورت آنی در خانه‌تان ببینید، لمس کنید و تجربه نمایید.
+              {t("Sgcwastaevpiyhi")}
             </h1>
             <div className="relative">
               <Button
@@ -58,9 +86,12 @@ export default function HeroBanner() {
                 fonticon={25}
                 onClick={handleButtonClick}
               />
-              {showPicker && (
-                <PickerMenu locale={locale} onChoice={handleChoice} />
-              )}
+
+              <PickerMenu
+                onChoice={handleChoice}
+                items={pickerItems}
+                isShow={showPicker}
+              />
             </div>
           </div>
         </div>
@@ -68,10 +99,7 @@ export default function HeroBanner() {
 
       <div className="flex flex-col items-center justify-center gap-[1rem] md:hidden px-5 mt-7 gap-y-7">
         <img src="/images/logoblack.png" width={130} className="h-auto" />
-        <h1 className="text font-medium">
-          دیگر حدس نزنید، با هوش مصنوعی با اطمینان انتخاب کنید. محصولات مجازی را
-          به صورت آنی در خانه‌تان ببینید، لمس کنید و تجربه نمایید.
-        </h1>
+        <h1 className="text font-medium">{t("Sgcwastaevpiyhi")}</h1>
         <div className="relative w-full">
           <Button
             text={t("Upload environment")}
@@ -82,7 +110,13 @@ export default function HeroBanner() {
             fonticon={25}
             onClick={handleButtonClick}
           />
-          {showPicker && <PickerMenu locale={locale} onChoice={handleChoice} />}
+
+          <PickerMenu
+            onChoice={handleChoice}
+            items={pickerItems}
+            top="50px"
+            isShow={showPicker}
+          />
         </div>
       </div>
 
@@ -90,51 +124,17 @@ export default function HeroBanner() {
         type="file"
         accept="image/*"
         ref={galleryInputRef}
-        style={{ display: "none" }}
-        onChange={(e) => {
-          const file = e.target.files?.[0];
-          if (file) console.log("Selected from gallery:", file);
-        }}
+        style={{ opacity: 0, position: "absolute", zIndex: -1 }}
+        onChange={handleFileChange}
       />
       <input
         type="file"
         accept="image/*"
         capture="environment"
         ref={cameraInputRef}
-        style={{ display: "none" }}
-        onChange={(e) => {
-          const file = e.target.files?.[0];
-          if (file) console.log("Selected from camera:", file);
-        }}
+        style={{ opacity: 0, position: "absolute", zIndex: -1 }}
+        onChange={handleFileChange}
       />
     </section>
-  );
-}
-
-function PickerMenu({ locale, onChoice }) {
-  return (
-    <div
-      className="absolute top-[60px] w-[200px] z-2 bg-[#f2f2f2] rounded-[var(--radius-10)]"
-      style={{
-        left: locale === "fa" ? "0" : "100%",
-      }}
-    >
-      <div className="flex flex-col">
-        <button
-          className="py-[15px] px-[22px] flex items-center justify-between font-semibold"
-          onClick={() => onChoice("camera")}
-        >
-          دوربین
-          <Camera size="24" color="#000" variant="bold" />
-        </button>
-        <button
-          className="py-[15px] px-[22px] flex items-center justify-between font-semibold"
-          onClick={() => onChoice("gallery")}
-        >
-          گالری
-          <Gallery size="24" color="#000" variant="bold" />
-        </button>
-      </div>
-    </div>
   );
 }

@@ -1,32 +1,32 @@
 import Slider from "../../../modules/Slider/Slider";
 import { SwiperSlide } from "swiper/react";
-import { Link } from "react-router-dom";
 import CircleBlur from "../../../modules/CircleBlur/CircleBlur";
+import { useNavigate } from "react-router-dom";
+import { uploadReadyEnvironmentImage } from "../../../../services/uploadReadyEnvironmentImage.js";
+import EnviromentImage from "../../../modules/EnviromentImage/EnviromentImage.jsx";
+import { readyEnvironmentImages } from "../../../../dataEnvironment.js";
 
 export default function ReadyEnvironment() {
+  const navigate = useNavigate();
+  const selectEnvironmentHandler = (number) => {
+    uploadReadyEnvironmentImage("default_img", `pic-${number}`);
+    navigate("/visualizer");
+  };
   return (
     <section className="mt-[1.8rem] md:mt-0">
       <div className=" hidden md:block w-full pt-6">
         <Slider>
-          {Array(7)
-            .fill(0)
-            .map((item, i) => (
-              <SwiperSlide
-                key={i}
-                className="relative group overflow-hidden cursor-pointer"
-              >
-                <Link
-                  to={"#"}
-                  className="block rounded-[var(--radius-10)] overflow-hidden relative"
-                >
-                  <img
-                    src="/public/images/envimg.jpg"
-                    className="w-full h-full aspect-[3/1.7] object-cover"
-                  />
-                  <CircleBlur text="آشپزخانه" />
-                </Link>
-              </SwiperSlide>
-            ))}
+          {readyEnvironmentImages.map((item) => (
+            <SwiperSlide
+              key={item.id}
+              className="relative group overflow-hidden cursor-pointer"
+            >
+              <EnviromentImage
+                item={item}
+                onSelect={selectEnvironmentHandler}
+              />
+            </SwiperSlide>
+          ))}
         </Slider>
       </div>
 
@@ -35,15 +35,15 @@ export default function ReadyEnvironment() {
           <div className="h-auto">
             <div className="grid grid-cols-2 gap-2.5">
               <div className="flex flex-col gap-2.5">
-                <PreMadeImage size={1} title={"آشپزخانه"} />
-                <PreMadeImage size={1.28} title={"اتاق خواب"} />
-                <PreMadeImage size={1.6} title={"آشپزخانه"} />
+                <PreMadeImage size={1} item={readyEnvironmentImages[0]} />
+                <PreMadeImage size={1.28} item={readyEnvironmentImages[1]} />
+                <PreMadeImage size={1.6} item={readyEnvironmentImages[2]} />
               </div>
 
               <div className="flex flex-col gap-2.5">
-                <PreMadeImage number={3} title="پذیرایی" size={1.6} />
-                <PreMadeImage number={8} title="نشمین" size={1.28} />
-                <PreMadeImage number={5} title="پذیرایی" size={1} />
+                <PreMadeImage size={1.6} item={readyEnvironmentImages[3]} />
+                <PreMadeImage size={1.28} item={readyEnvironmentImages[4]} />
+                <PreMadeImage size={1} item={readyEnvironmentImages[5]} />
               </div>
             </div>
           </div>
@@ -53,7 +53,7 @@ export default function ReadyEnvironment() {
   );
 }
 
-function PreMadeImage({ size, title }) {
+function PreMadeImage({ size, item }) {
   return (
     <div
       className="bg-cover bg-center w-auto rounded-[var(--radius-10)] overflow-hidden relative"
@@ -61,12 +61,9 @@ function PreMadeImage({ size, title }) {
         height: `${size * 124}px`,
       }}
     >
-      <img
-        src="/public/images/envimg.jpg"
-        className="object-cover h-full w-full"
-      />
+      <img src={item?.image} className="object-cover h-full w-full" />
       <CircleBlur
-        text={title}
+        text={item?.name}
         fontSize="12px"
         defaultBottom={-40}
         defaultSide={-20}

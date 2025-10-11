@@ -15,6 +15,7 @@ export default function Button({
   radius = "10px",
   fontSize = "13px",
   fonticon = "20",
+  border = "none",
 }) {
   const { locale } = useTranslation();
   return (
@@ -30,6 +31,7 @@ export default function Button({
         height: height || "auto",
         borderRadius: radius,
         fontSize: fontSize,
+        border: border,
       }}
       className={`flex items-center justify-center  px-4 py-2 font-semibold cursor-pointer ${
         locale === "fa" ? "font-fa" : "font-en"

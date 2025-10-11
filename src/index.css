@@ -56,13 +56,11 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
-
 .wrapper {
   max-width: 1903px;
   margin: 0 auto;
   width: 100%;
 }
-
 .font-fa {
   font-family: "Pelak", sans-serif;
 }
@@ -126,6 +124,58 @@ body {
 
 button {
   cursor: pointer;
+  outline: none;
+}
+
+.container-visualizer {
+  display: flex;
+  justify-content: start;
+  align-items: start;
+}
+
+.side-bar {
+  min-width: 337.91px;
+  max-width: 22%;
+}
+
+.content-view {
+  width: 100%;
+}
+
+/* مخفی کردن چک‌باکس اصلی */
+.custom-checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.custom-checkbox .checkmark {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  position: relative;
+  border: 1px solid #000;
+  transition: background-color 0.2s;
+}
+
+.custom-checkbox input:checked + .checkmark {
+  background-color: black;
+  border-color: black;
+}
+
+.custom-checkbox input:checked + .checkmark::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 2px;
+  width: 6px;
+  height: 12px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 
 @media (max-width: 1024px) {
@@ -137,6 +187,10 @@ button {
   }
   .btn-font {
     font-size: 14px !important;
+  }
+  .side-bar {
+    min-width: 314px;
+    display: none;
   }
 }
 
