@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { uploadReadyEnvironmentImage } from "../../../../services/uploadReadyEnvironmentImage.js";
 import EnviromentImage from "../../../modules/EnviromentImage/EnviromentImage.jsx";
 import { readyEnvironmentImages } from "../../../../dataEnvironment.js";
+import { useTranslation } from "../../../../hook/useTranslation.jsx";
 
 export default function ReadyEnvironment() {
   const navigate = useNavigate();
@@ -35,15 +36,39 @@ export default function ReadyEnvironment() {
           <div className="h-auto">
             <div className="grid grid-cols-2 gap-2.5">
               <div className="flex flex-col gap-2.5">
-                <PreMadeImage size={1} item={readyEnvironmentImages[0]} />
-                <PreMadeImage size={1.28} item={readyEnvironmentImages[1]} />
-                <PreMadeImage size={1.6} item={readyEnvironmentImages[2]} />
+                <PreMadeImage
+                  size={1}
+                  item={readyEnvironmentImages[0]}
+                  selectEnvironmentHandler={selectEnvironmentHandler}
+                />
+                <PreMadeImage
+                  size={1.28}
+                  item={readyEnvironmentImages[1]}
+                  selectEnvironmentHandler={selectEnvironmentHandler}
+                />
+                <PreMadeImage
+                  size={1.6}
+                  item={readyEnvironmentImages[2]}
+                  selectEnvironmentHandler={selectEnvironmentHandler}
+                />
               </div>
 
               <div className="flex flex-col gap-2.5">
-                <PreMadeImage size={1.6} item={readyEnvironmentImages[3]} />
-                <PreMadeImage size={1.28} item={readyEnvironmentImages[4]} />
-                <PreMadeImage size={1} item={readyEnvironmentImages[5]} />
+                <PreMadeImage
+                  size={1.6}
+                  item={readyEnvironmentImages[3]}
+                  selectEnvironmentHandler={selectEnvironmentHandler}
+                />
+                <PreMadeImage
+                  size={1.28}
+                  item={readyEnvironmentImages[4]}
+                  selectEnvironmentHandler={selectEnvironmentHandler}
+                />
+                <PreMadeImage
+                  size={1}
+                  item={readyEnvironmentImages[5]}
+                  selectEnvironmentHandler={selectEnvironmentHandler}
+                />
               </div>
             </div>
           </div>
@@ -53,17 +78,19 @@ export default function ReadyEnvironment() {
   );
 }
 
-function PreMadeImage({ size, item }) {
+function PreMadeImage({ size, item, selectEnvironmentHandler }) {
+  const { t } = useTranslation();
   return (
     <div
       className="bg-cover bg-center w-auto rounded-[var(--radius-10)] overflow-hidden relative"
       style={{
         height: `${size * 124}px`,
       }}
+      onClick={() => selectEnvironmentHandler(item?.id)}
     >
       <img src={item?.image} className="object-cover h-full w-full" />
       <CircleBlur
-        text={item?.name}
+        text={t(item?.name)}
         fontSize="12px"
         defaultBottom={-40}
         defaultSide={-20}

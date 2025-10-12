@@ -7,9 +7,12 @@ import PickerMenu from "../../../modules/PickerMenu/PickerMenu";
 import imageCompression from "browser-image-compression";
 import { uploadReadyEnvironmentImage } from "../../../../services/uploadReadyEnvironmentImage";
 import { useNavigate } from "react-router-dom";
+import { useHomedata } from "../../../../store/useHomedata";
+import { BASE_API } from "../../../../configs/baseUrl";
 export default function HeroBanner() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { dataHome } = useHomedata();
   const pickerItems = [
     { label: t("Camera"), value: "camera", icon: Camera },
     { label: t("Gallery"), value: "gallery", icon: Gallery },
@@ -70,9 +73,15 @@ export default function HeroBanner() {
         />
         <div className="absolute top-1/2 -translate-y-1/2 w-full z-2">
           <div className="flex flex-col px-5 md:px-8 lg:px-12 xl:px-17 items-start">
-            <div className="w-max h-[90px] lg:h-[120px]">
-              <img src="/images/logohero.png" className="w-full h-full" />
-            </div>
+            {dataHome[0]?.logo && (
+              <div className="w-max h-[90px] lg:h-[120px]">
+                <img
+                  src={`${BASE_API}${dataHome[0]?.logo}`}
+                  className="w-full h-full"
+                />
+              </div>
+            )}
+
             <h1 className="py-[1.3rem] lg:py-[2rem] text-[var(--color-2)] font-[500] w-1/2 text-justify title-banner">
               {t("Sgcwastaevpiyhi")}
             </h1>
@@ -98,7 +107,11 @@ export default function HeroBanner() {
       </div>
 
       <div className="flex flex-col items-center justify-center gap-[1rem] md:hidden px-5 mt-7 gap-y-7">
-        <img src="/images/logoblack.png" width={130} className="h-auto" />
+        <img
+          src={`${BASE_API}${dataHome[0]?.logo}`}
+          width={130}
+          className="h-auto"
+        />
         <h1 className="text font-medium">{t("Sgcwastaevpiyhi")}</h1>
         <div className="relative w-full">
           <Button

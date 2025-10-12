@@ -28,5 +28,9 @@
   "Name": "Name",
   "Brand": "Brand",
   "Size": "Size",
-  "Usage": "Usage"
+  "Usage": "Usage",
+  "Buy": "Buy",
+  "Products": "Products",
+  "Actions": "Actions",
+  "Favorite": "Favorite"
 }

@@ -1,3 +1,4 @@
+import Footer from "../../components/Footer/Footer";
 import TitleHeader from "../../components/modules/TitleHeader/TileHeader";
 import HelpUseage from "../../components/templates/Home/HelpUseage/HelpUseage";
 import HeroBanner from "../../components/templates/Home/HeroBanner/HeroBanner";
@@ -18,6 +19,7 @@ export default function Home() {
         <TitleHeader text={t("User guide")} />
         <HelpUseage />
       </div>
+      <Footer />
     </main>
   );
 }

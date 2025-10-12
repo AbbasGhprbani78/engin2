@@ -134,15 +134,14 @@ button {
 }
 
 .side-bar {
-  min-width: 337.91px;
-  max-width: 22%;
+  min-width: 314px;
+  display: none; /* پیش‌فرض مخفی */
 }
 
 .content-view {
   width: 100%;
 }
 
-/* مخفی کردن چک‌باکس اصلی */
 .custom-checkbox input {
   position: absolute;
   opacity: 0;
@@ -178,6 +177,23 @@ button {
   transform: rotate(45deg);
 }
 
+@media (min-width: 1024px) {
+  .side-bar {
+    display: block;
+    min-width: 337.91px;
+    max-width: 22%;
+    position: relative;
+    bottom: auto;
+    width: auto;
+  }
+  .scrollFilter {
+    height: calc(100vh - 190px);
+  }
+  .wrap_arrow {
+    display: none;
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-section {
     height: auto;
@@ -189,8 +205,37 @@ button {
     font-size: 14px !important;
   }
   .side-bar {
-    min-width: 314px;
-    display: none;
+    display: flex;
+    width: 100%;
+    min-width: auto;
+    max-width: 100%;
+    height: 90px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9;
+    transition: height 0.5s cubic-bezier(0.25, 0.8, 0.25, 1),
+      transform 0.7s ease;
+    background-color: var(--color-4);
+    flex-direction: row;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .scrollFilter {
+    height: 48vh;
+  }
+  .side-bar {
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .side-bar.open {
+    height: 80vh;
+  }
+
+  .side-bar.closed {
+    height: 90px;
   }
 }
 

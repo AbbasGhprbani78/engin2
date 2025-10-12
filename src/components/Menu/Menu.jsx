@@ -31,7 +31,7 @@ export default function Menu() {
       </div>
       <div
         dir="ltr"
-        className="flex items-center justify-between fixed bottom-0 left-0 right-0 lg:hidden bg-[var(--color-1)] z-4 px-5 py-4"
+        className="flex items-center justify-between fixed bottom-0 left-0 right-0 lg:hidden bg-[var(--color-1)] z-10 px-5 py-4"
       >
         <div className="cursor-pointer">
           <Home size={25} color={"var(--color-2)"} />

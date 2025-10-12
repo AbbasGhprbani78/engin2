@@ -10,18 +10,20 @@ import { readyEnvironmentImages } from "../../dataEnvironment";
 import { uploadReadyEnvironmentImage } from "../../services/uploadReadyEnvironmentImage";
 import EnviromentImage from "../../components/modules/EnviromentImage/EnviromentImage";
 import { useInfoProduct } from "../../store/useInfoProduct";
+import { useState } from "react";
 export default function Visualizer() {
   const { t, locale } = useTranslation();
   const { content } = useDialogStore();
   const { infoProduct } = useInfoProduct();
+  const [openMenu, setOpenMenu] = useState(false);
 
   return (
     <div
       className="container-visualizer"
       style={{ height: "calc(100vh - 69.6px)" }}
     >
-      <div className="h-full hidden lg:block side-bar">
-        <VisualizerSideBar />
+      <div className={` lg:h-full side-bar ${openMenu ? "open" : "closed"}`}>
+        <VisualizerSideBar setOpenMenu={setOpenMenu} openMenu={openMenu} />
       </div>
       <div className="h-full relative bg-[var(--color-4)] content-view overflow-hidden">
         <Navbar />

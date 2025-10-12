@@ -12,16 +12,18 @@ import { useState, useEffect } from "react";
 import { motion, useAnimation } from "framer-motion";
 import { useInfoProduct } from "../../../../store/useInfoProduct";
 import { useZoomStore } from "../../../../store/useZoomStore";
-
+import { useRotateImage } from "../../../../hook/useRotateImage";
 export default function ActionsBottom() {
   const { t } = useTranslation();
   const [isUp, setIsUp] = useState(false);
   const controls = useAnimation();
   const { infoProduct } = useInfoProduct();
-  const { zoomIn, zoomOut, reset } = useZoomStore();
+  const { zoomIn, zoomOut } = useZoomStore();
   const handleToggle = () => {
     setIsUp((prev) => !prev);
   };
+
+  const { rotateImage } = useRotateImage();
 
   useEffect(() => {
     if (!isUp) {
@@ -45,7 +47,7 @@ export default function ActionsBottom() {
 
   return (
     <motion.div
-      className="absolute left-1/2 -translate-x-1/2 bg-white md:flex flex-col items-center xl:rounded-t-[var(--radius-20)] z-7"
+      className="hidden absolute left-1/2 -translate-x-1/2 bg-white md:flex flex-col items-center xl:rounded-t-[var(--radius-20)] z-7 "
       animate={{ bottom: isUp ? 0 : -54 }}
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
     >
@@ -92,7 +94,10 @@ export default function ActionsBottom() {
               onClick={() => zoomOut && zoomOut()}
             />
           </div>
-          <div className="flex items-center gap-2 cursor-pointer">
+          <div
+            className="flex items-center gap-2 cursor-pointer"
+            onClick={rotateImage}
+          >
             <span className="font-medium text-[15px]">{t("Rotate")}</span>
             <Refresh2 size="24" color="#000" />
           </div>
@@ -108,3 +113,5 @@ export default function ActionsBottom() {
             <Trash size="24" color="#000" />
           </div> */
 }
+// infoProduct?.featur_value?.arrangement?.[0] ||
+// infoProduct?.featur_value?.arrangement?.[0] ||

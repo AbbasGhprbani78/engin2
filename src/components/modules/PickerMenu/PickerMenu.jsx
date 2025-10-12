@@ -15,7 +15,7 @@ export default function PickerMenu({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.25, ease: "easeInOut" }}
-          className="absolute w-auto z-2 bg-[#f2f2f2] rounded-[var(--radius-10)] shadow-md overflow-hidden"
+          className="absolute w-auto z-2 bg-white/75 backdrop-blur-sm rounded-[var(--radius-10)] shadow-md overflow-hidden"
           style={{
             top,
           }}
@@ -24,11 +24,11 @@ export default function PickerMenu({
             {items.map(({ label, value, icon: Icon }, index) => (
               <button
                 key={index}
-                className="py-[10px] px-[22px] flex items-center justify-between  gap-2 text-[12px] font-semibold hover:bg-[#e6e6e6] whitespace-nowrap  transition-colors"
+                className="py-[10px] px-[22px] flex items-center   gap-2 text-[12px] font-semibold hover:bg-[#e6e6e6] whitespace-nowrap  transition-colors"
                 onClick={() => onChoice(value)}
               >
-                {label}
                 {Icon && <Icon size="20" color="#000" variant="bold" />}
+                {label}
               </button>
             ))}
           </div>

@@ -12,7 +12,7 @@ export default function Modal({
   const { open, setOpen } = useDialogStore();
   return (
     <div
-      className={`absolute inset-0 z-3 flex justify-center items-center transition-opacity duration-300 
+      className={`absolute inset-0 z-6 flex justify-center items-center transition-opacity duration-300 
     ${open ? "opacity-100 visible" : "opacity-0 invisible"}`}
     >
       <div className="bg-white/75 backdrop-blur-sm rounded-[var(--radius-20)] px-6 py-4 ">
