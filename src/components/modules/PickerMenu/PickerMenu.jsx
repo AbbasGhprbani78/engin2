@@ -15,7 +15,7 @@ export default function PickerMenu({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.25, ease: "easeInOut" }}
-          className="absolute w-auto z-2 bg-white/75 backdrop-blur-sm rounded-[var(--radius-10)] shadow-md overflow-hidden"
+          className="absolute w-auto z-2 bg-white backdrop-blur-sm rounded-[var(--radius-10)] shadow-md overflow-hidden"
           style={{
             top,
           }}

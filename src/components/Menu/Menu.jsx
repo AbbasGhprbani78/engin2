@@ -4,7 +4,6 @@ import {
   Home,
   LogoutCurve,
   Profile2User,
-  ShoppingCart,
 } from "iconsax-react";
 export default function Menu() {
   return (

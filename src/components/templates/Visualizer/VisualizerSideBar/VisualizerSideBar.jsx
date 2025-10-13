@@ -8,6 +8,7 @@ import { lvl1_menu, lvl2_menu, lvl3_menu } from "../../../../utils/checkType";
 import { useImageTokenPointsStore } from "../../../../store/useImageTokenPointsStore";
 import api from "../../../../configs/axios";
 import Button from "../../../modules/Button/Button";
+import { useLoadingStore } from "../../../../store/useLoadingStore";
 
 export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
   const { t, locale } = useTranslation();
@@ -31,12 +32,14 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
     activeProductId,
     setActiveProductId,
   } = useImageTokenPointsStore();
+  const { setLoading } = useLoadingStore();
 
   const tabRefs = useRef([]);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
+        setLoading(true);
         const data = await getProducts();
         if (data && data[2] && data[2][locale]) {
           setFilterItems(data[2][locale]);
@@ -57,6 +60,8 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
         }
       } catch (error) {
         console.error("Error fetching products:", error);
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -97,12 +102,15 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
 
   const ChangeTexture = async (data) => {
     try {
+      setLoading(true);
       const response = await api.post("/log/newdistinction/", data);
       if (response.status === 200) {
         setImgPath(response.data.data?.img);
       }
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -166,7 +174,7 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
     <>
       <div className=" pt-1 lg:pt-3 h-full flex flex-col gap-5 w-[95%] mx-auto rounded-t-[var(--radius-20)] lg:rounded-0 lg:mx-0 lg:w-full bg-white ">
         <div
-          className="flex justify-center"
+          className=" flex justify-center wrap_arrow"
           onClick={() => setOpenMenu(!openMenu)}
         >
           <ArrowUp2
@@ -433,7 +441,9 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
                 )}
               </>
             )}
-            {activeTab === 1 && <div>هنوز محصولی اضافه نکردید</div>}
+            {activeTab === 1 && (
+              <div>{t("You have not added any products yet")}</div>
+            )}
           </div>
         </div>
       </div>

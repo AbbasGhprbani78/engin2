@@ -35,5 +35,7 @@
   "Buy": "خرید",
   "Products": "محصولات",
   "Actions": "عملیات",
-  "Favorite": "مورد علاقه"
+  "Favorite": "مورد علاقه",
+  "You have not added any products yet": "هنوز محصولی اضافه نکردید",
+  "No products found": "محصولی یافت نشد"
 }

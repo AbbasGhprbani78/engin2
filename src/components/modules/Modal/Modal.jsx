@@ -6,7 +6,6 @@ export default function Modal({
   icon: IconComponent = null,
   fonticon = "24",
   color = "#000",
-  text = "",
   title = "",
 }) {
   const { open, setOpen } = useDialogStore();

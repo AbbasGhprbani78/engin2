@@ -10,10 +10,8 @@ export default function ImageView() {
   const points = useImageTokenPointsStore((state) => state.points);
   const setPoints = useImageTokenPointsStore((state) => state.setPoints);
   const compareMode = useCompareStore((state) => state.compareMode);
-
   const canvasRef = useRef(null);
   const zoomRef = useRef({ zoomIn: null, zoomOut: null, reset: null });
-
   const [currentImgPath, setCurrentImgPath] = useState(imgPath);
   const [previousImgPath, setPreviousImgPath] = useState(null);
   const [imageSize, setImageSize] = useState(null);
@@ -21,7 +19,6 @@ export default function ImageView() {
   const [height, setHeight] = useState(null);
   const [showPoints, setShowPoints] = useState(true);
   const [isImageLoading, setIsImageLoading] = useState(true);
-
   const { setZoomActions } = useZoomStore();
 
   const handleSceneSize = (imgSize) => {
@@ -72,6 +69,12 @@ export default function ImageView() {
     return () => window.removeEventListener("resize", resizeHandler);
   }, [imageSize]);
 
+  useEffect(() => {
+    if (zoomRef.current.zoomIn && zoomRef.current.zoomOut) {
+      setZoomActions(zoomRef.current);
+    }
+  }, [currentImgPath, compareMode, setZoomActions]);
+
   if (!currentImgPath)
     return (
       <div className="flex justify-center items-center h-[calc(100vh-69.6px)] bg-gray-100">
@@ -88,6 +91,7 @@ export default function ImageView() {
           height: height ? `${height}px` : "auto",
           maxWidth: "100%",
           maxHeight: "calc(100vh - 80px)",
+          margin: "0 auto",
         }}
       >
         <ReactCompareImage
@@ -145,16 +149,13 @@ export default function ImageView() {
   return (
     <div className="relative flex justify-center items-center w-full h-[calc(100vh-69.6px)] bg-gray-100 overflow-hidden">
       <TransformWrapper
-        limitToBounds={true}
-        centerContent={true}
         ref={(wrapper) => {
-          if (wrapper && !zoomRef.current.zoomIn) {
+          if (wrapper) {
             zoomRef.current = {
               zoomIn: wrapper.zoomIn,
               zoomOut: wrapper.zoomOut,
               reset: wrapper.resetTransform,
             };
-            setZoomActions(zoomRef.current);
           }
         }}
       >

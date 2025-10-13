@@ -203,7 +203,7 @@ function MenuMobile({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="bg-white/75 backdrop-blur-sm rounded-[var(--radius-10)] py-6 px-5 absolute right-0 top-[4.5rem] md:hidden shadow-lg"
+          className="bg-white backdrop-blur-sm rounded-[var(--radius-10)] py-6 px-5 absolute right-0 top-[4.5rem] md:hidden shadow-lg"
         >
           <ul className="flex flex-col gap-y-5 min-w-[160px] relative">
             <li className="relative">

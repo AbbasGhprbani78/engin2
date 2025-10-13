@@ -51,7 +51,7 @@ export default function ActionsBottom() {
       animate={{ bottom: isUp ? 0 : -54 }}
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
     >
-      <div className="relative cursor-pointer" onClick={handleToggle}>
+      <div className="relative cursor-pointer z-10" onClick={handleToggle}>
         <motion.span
           className="
         absolute top-[-22px]

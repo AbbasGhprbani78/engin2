@@ -6,12 +6,22 @@ import { uploadReadyEnvironmentImage } from "../../../../services/uploadReadyEnv
 import EnviromentImage from "../../../modules/EnviromentImage/EnviromentImage.jsx";
 import { readyEnvironmentImages } from "../../../../dataEnvironment.js";
 import { useTranslation } from "../../../../hook/useTranslation.jsx";
+import { useLoadingStore } from "../../../../store/useLoadingStore.jsx";
 
 export default function ReadyEnvironment() {
+  const { setLoading } = useLoadingStore();
   const navigate = useNavigate();
-  const selectEnvironmentHandler = (number) => {
-    uploadReadyEnvironmentImage("default_img", `pic-${number}`);
-    navigate("/visualizer");
+  const selectEnvironmentHandler = async (number) => {
+    try {
+      setLoading(true);
+      await uploadReadyEnvironmentImage("default_img", `pic-${number}`);
+
+      navigate("/visualizer");
+    } catch (err) {
+      console.error("Error selecting environment:", err);
+    } finally {
+      setLoading(false);
+    }
   };
   return (
     <section className="mt-[1.8rem] md:mt-0">
