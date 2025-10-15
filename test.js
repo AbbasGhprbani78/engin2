@@ -1,77 +1,69 @@
-import Modal from "../../components/modules/Modal/Modal";
-import ActionsBottom from "../../components/templates/Visualizer/ActionsBottom/ActionsBottom";
-import ImageView from "../../components/templates/Visualizer/ImageView/ImageView";
-import Navbar from "../../components/templates/Visualizer/Navbar/Navbar";
-import VisualizerSideBar from "../../components/templates/Visualizer/VisualizerSideBar/VisualizerSideBar";
-import { InfoCircle } from "iconsax-react";
-export default function Visualizer() {
-  return (
-    <div
-      className="container-visualizer"
-      style={{ height: "calc(100vh - 69.6px)" }}
-    >
-      <div className="h-full side-bar">
-        <VisualizerSideBar />
-      </div>
-      <div className="h-full relative bg-[var(--color-4)] content-view">
-        <Navbar />
-        <ActionsBottom />
-        <ImageView />
-        <Modal icon={InfoCircle}>
-          <div className="flex items-stretch justify-between gap-3 pt-4  w-[45vw] xl:w-[30vw]">
-            <div className="flex flex-col gap-5 w-1/2">
-              <div className="flex items-center gap-2">
-                <span className="font-semibold">برند:</span>
-                <span className="font-medium">کاشی مرجان</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="font-semibold">نام:</span>
-                <span className="font-medium">کاشی صحرا (مات)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="font-semibold">مدل:</span>
-                <span className="font-medium">DFGF54SDC</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="font-semibold">ابعاد:</span>
-                <span className="font-medium">100*100</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="font-semibold">رنگ:</span>
-                <span className="font-medium w-[22px] h-[22px] rounded-full overflow-hidden">
-                  <img src="/images/product.jpg" />
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="font-semibold">جنس:</span>
-                <span className="font-medium">سنگ مرمر</span>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 [grid-template-rows:55.3px_55.3px_55.3px_70px]  gap-2 w-1/2">
-              <div className="col-span-2 row-span-3 rounded-[var(--radius-10)] overflow-hidden">
-                <img
-                  src="/images/product.jpg"
-                  className="object-cover w-full h-full"
-                />
-              </div>
+<div className="flex flex-col w-full  md:h-[calc(100%_-_90px)] bg-emerald-300">
+  <div className="overflow-y-auto hide-scrollbar h-[calc(100%_-_160px)] bg-amber-400 ">
+    {Object.entries(filtersItems).map(([key, values], index) => (
+      <div
+        key={key}
+        className={`pb-4 ${
+          index !== Object.entries(filtersItems).length - 1
+            ? "border-b border-gray-200"
+            : ""
+        }`}
+      >
+        <h3 className="text-sm font-bold text-gray-800 my-3 text-start">
+          {key}
+        </h3>
 
-              <div className="rounded-[var(--radius-10)] overflow-hidden">
-                <img
-                  src="/images/product.jpg"
-                  className="object-cover w-full h-full"
-                />
-              </div>
-
-              <div className="rounded-[var(--radius-10)] overflow-hidden">
-                <img
-                  src="/images/product.jpg"
-                  className="object-cover w-full h-full"
-                />
-              </div>
-            </div>
-          </div>
-        </Modal>
+        <div className=" ">
+          <ul className="space-y-2">
+            {values.map((v) => (
+              <li
+                key={v}
+                className="
+                          flex justify-between items-center gap-2 cursor-pointer
+                          rounded-lg px-2 py-1
+                          transition-colors duration-200
+                          hover:bg-gray-100 hover:text-black
+                        "
+              >
+                <label
+                  htmlFor={`${key}-${v}`}
+                  className="flex justify-between mt-2 gap-2 w-full cursor-pointer"
+                >
+                  <span className="text-sm text-black">{v}</span>
+                  <span className="custom-checkbox ">
+                    <input
+                      type="checkbox"
+                      id={`${key}-${v}`}
+                      name={key}
+                      value={v}
+                      checked={selectedFilters[key]?.includes(v) || false}
+                      onChange={(e) =>
+                        handleFilterChange(key, v, e.target.checked)
+                      }
+                    />
+                    <span className="checkmark"></span>
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-    </div>
-  );
-}
+    ))}
+  </div>
+  <div className="flex items-center gap-1  bg-sky-500">
+    <Button
+      text={t("Save")}
+      width="100%"
+      onClick={() => setShowFilters(false)}
+    />
+    <Button
+      text={t("Delete Filter")}
+      width="100%"
+      backgroundColor="#fff"
+      color="#000"
+      border={"1px solid #000"}
+      onClick={() => setSelectedFilters({})}
+    />
+  </div>
+</div>;

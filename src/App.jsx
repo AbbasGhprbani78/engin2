@@ -7,6 +7,9 @@ import { useEffect, useState } from "react";
 import NoInternet from "./pages/NoInternet/NoInternet";
 import AppErrorBoundary from "./pages/ErrorBoundary";
 import useWindowWidth from "./hook/useWindowWidth";
+import { useHomedata } from "./store/useHomedata";
+import { getFactories } from "./services/getFactories";
+import { BASE_API } from "./configs/baseUrl";
 
 export default function App() {
   const router = useRoutes(routes);
@@ -14,6 +17,43 @@ export default function App() {
   const dir = locale === "fa" ? "rtl" : "ltr";
   const [isOnline, setIsOnline] = useState(true);
   const width = useWindowWidth();
+  const { setDataHome, setLoading } = useHomedata();
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const response = await getFactories();
+        const data = response.data;
+        setDataHome(data);
+
+        if (data[0]?.name) {
+          document.title = data[0]?.name;
+        }
+
+        if (data[0]?.logo) {
+          const favicon =
+            document.querySelector("link[rel='icon']") ||
+            document.createElement("link");
+          favicon.rel = "icon";
+          favicon.href = `${BASE_API}${data[0]?.logo}`;
+          document.head.appendChild(favicon);
+        }
+      } catch (error) {
+        console.error("Error fetching products:", error);
+        throw error;
+      } finally {
+        const isMobile = width <= 640;
+        if (isMobile) {
+          setTimeout(() => setLoading(false), 2000);
+        } else {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchData();
+  }, [locale]);
 
   useEffect(() => {
     const updateNetworkStatus = () => setIsOnline(navigator.onLine);

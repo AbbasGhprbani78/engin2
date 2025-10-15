@@ -7,6 +7,7 @@
   --color-4: #f7f7f7;
   --radius-10: 10px;
   --radius-20: 20px;
+  --color-active: #00b894;
 }
 @font-face {
   font-family: "Pelak";
@@ -89,7 +90,7 @@ body {
 }
 
 .distance {
-  padding-top: 3rem;
+  padding-top: 4rem;
 }
 
 .hero-section {
@@ -226,9 +227,6 @@ button {
     bottom: auto;
     width: auto;
   }
-  .scrollFilter {
-    height: calc(100vh - 190px);
-  }
 }
 
 @media (max-width: 1024px) {
@@ -259,9 +257,7 @@ button {
     overflow: hidden;
     cursor: pointer;
   }
-  .scrollFilter {
-    height: 48vh;
-  }
+
   .side-bar {
     overflow: hidden;
     cursor: pointer;
@@ -284,7 +280,7 @@ button {
     font-size: 14px;
   }
   .distance {
-    padding-top: 1.8rem;
+    padding-top: 2.2rem;
   }
   .subtitle {
     font-size: 1rem;

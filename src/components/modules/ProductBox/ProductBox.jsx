@@ -11,6 +11,9 @@ export default function ProductBox({
   const setOpen = useDialogStore((state) => state.setOpen);
   const setContent = useDialogStore((state) => state.setContent);
   const setInfoProduct = useInfoProduct((state) => state.setInfoProduct);
+  const setShowMenuMobileTop = useInfoProduct(
+    (state) => state.setShowMenuMobileTop
+  );
 
   return (
     <div
@@ -18,6 +21,7 @@ export default function ProductBox({
       onClick={() => {
         onClick();
         setInfoProduct(item);
+        setShowMenuMobileTop(false);
       }}
     >
       <div className="relative w-full rounded-[var(--radius-10)] overflow-hidden aspect-square">

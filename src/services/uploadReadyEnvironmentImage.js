@@ -29,9 +29,20 @@ export const uploadReadyEnvironmentImage = async (key, value) => {
         });
       }
 
-      if (img) setImgPath(img);
       if (points) setPoints(points);
       if (token) setToken(token);
+
+      if (img) {
+        await new Promise((resolve, reject) => {
+          const image = new Image();
+          image.src = img;
+          image.onload = () => {
+            setImgPath(img);
+            resolve(true);
+          };
+          image.onerror = (err) => reject(err);
+        });
+      }
     }
   } catch (error) {
     console.error("Upload failed:", error);

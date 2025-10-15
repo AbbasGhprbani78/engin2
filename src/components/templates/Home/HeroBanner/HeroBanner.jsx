@@ -9,9 +9,11 @@ import { uploadReadyEnvironmentImage } from "../../../../services/uploadReadyEnv
 import { useNavigate } from "react-router-dom";
 import { useHomedata } from "../../../../store/useHomedata";
 import { BASE_API } from "../../../../configs/baseUrl";
+import Loading from "../../../modules/Loading/Loading";
 export default function HeroBanner() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
   const { dataHome } = useHomedata();
   const pickerItems = [
     { label: t("Camera"), value: "camera", icon: Camera },
@@ -42,6 +44,7 @@ export default function HeroBanner() {
   };
 
   const handleFileChange = async (e) => {
+    setLoading(true);
     if (e.target.files.length > 0) {
       const selectedFile = e.target.files[0];
       const options = {
@@ -50,16 +53,26 @@ export default function HeroBanner() {
         useWebWorker: true,
       };
 
-      const compressedFile = await imageCompression(selectedFile, options);
-      const reader = new FileReader();
-      reader.onload = () => {
-        const base64 = reader.result;
+      try {
+        const compressedFile = await imageCompression(selectedFile, options);
 
-        uploadReadyEnvironmentImage("img", base64);
-      };
-      reader.readAsDataURL(compressedFile);
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const base64 = reader.result;
+
+          await uploadReadyEnvironmentImage("img", base64);
+
+          navigate("/visualizer");
+          setLoading(false);
+        };
+        reader.readAsDataURL(compressedFile);
+      } catch (err) {
+        console.error("Error:", err);
+        setLoading(false);
+      }
+    } else {
+      setLoading(false);
     }
-    navigate("/visualizer");
   };
 
   return (
@@ -149,6 +162,7 @@ export default function HeroBanner() {
         style={{ opacity: 0, position: "absolute", zIndex: -1 }}
         onChange={handleFileChange}
       />
+      {loading && <Loading />}
     </section>
   );
 }

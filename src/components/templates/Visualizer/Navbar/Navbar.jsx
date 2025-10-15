@@ -25,15 +25,24 @@ import { useCompareStore } from "../../../../store/useCompareStore";
 import Button from "../../../modules/Button/Button";
 import { useRotateImage } from "../../../../hook/useRotateImage";
 import useWindowWidth from "../../../../hook/useWindowWidth";
+import { useInfoProduct } from "../../../../store/useInfoProduct";
+import Loading from "../../../modules/Loading/Loading";
 export default function Navbar() {
   const { t, locale } = useTranslation();
   const [showPicker, setShowPicker] = useState(false);
-  const [showMobileMenu, setShowMobileMenu] = useState(false);
   const galleryInputRef = useRef(null);
   const cameraInputRef = useRef(null);
   const setOpen = useDialogStore((state) => state.setOpen);
   const setContent = useDialogStore((state) => state.setContent);
   const toggleCompareMode = useCompareStore((state) => state.toggleCompareMode);
+  const showMenuMobileTop = useInfoProduct((state) => state.showMenuMobileTop);
+  const setShowMenuMobileTop = useInfoProduct(
+    (state) => state.setShowMenuMobileTop
+  );
+  const setOpenMenu = useInfoProduct((state) => state.setOpenMenu);
+  const openMenu = useInfoProduct((state) => state.openMenu);
+  const isDesktop = useWindowWidth();
+  const [loading, setLoading] = useState(false);
 
   const handleChoice = (choice) => {
     setShowPicker(false);
@@ -51,6 +60,8 @@ export default function Navbar() {
 
   const handleFileChange = async (e) => {
     if (e.target.files.length > 0) {
+      setLoading(true);
+
       const selectedFile = e.target.files[0];
       const options = {
         maxSizeMB: 5,
@@ -58,18 +69,27 @@ export default function Navbar() {
         useWebWorker: true,
       };
 
-      const compressedFile = await imageCompression(selectedFile, options);
-      const reader = new FileReader();
-      reader.onload = () => {
-        const base64 = reader.result;
+      try {
+        const compressedFile = await imageCompression(selectedFile, options);
+        const reader = new FileReader();
 
-        uploadReadyEnvironmentImage("img", base64);
-      };
-      reader.readAsDataURL(compressedFile);
+        reader.onload = async () => {
+          const base64 = reader.result;
+          try {
+            await uploadReadyEnvironmentImage("img", base64);
+          } finally {
+            setLoading(false);
+          }
+        };
+
+        reader.readAsDataURL(compressedFile);
+      } catch (error) {
+        console.error("File processing failed:", error);
+        setLoading(false);
+      }
     }
   };
 
-  const isDesktop = useWindowWidth();
   const pickerItems = useMemo(() => {
     const baseItems = [
       { label: t("Ready environments"), value: "preset", icon: Home2 },
@@ -82,17 +102,22 @@ export default function Navbar() {
 
     return baseItems;
   }, [isDesktop, t]);
+
   return (
     <>
       <div className="absolute top-0 left-1/2 -translate-x-1/2 flex items-center justify-between bg-white/75 backdrop-blur-sm w-[95%]  lg:w-full xl:w-[95%] mx-auto rounded-b-[var(--radius-10)] px-5 py-3 z-4">
         <div
-          className="flex items-center  cursor-pointer md:hidden"
-          onClick={() => setShowMobileMenu((prev) => !prev)}
+          className="flex items-center  cursor-pointer lg:hidden"
+          onClick={() => {
+            setShowMenuMobileTop(!showMenuMobileTop);
+            if (openMenu) {
+              setOpenMenu(false);
+            }
+          }}
         >
           <More size="24" color="#000" className="rotate-270" />
-          <span className="font-semibold text-[15px]">{t("Menu")}</span>
         </div>
-        <ul className="hidden md:flex items-center gap-7">
+        <ul className="hidden lg:flex items-center gap-7">
           <li className="relative">
             <div
               className="flex items-end gap-2 font-medium text-[12px] xl:text-[15px] cursor-pointer "
@@ -143,7 +168,7 @@ export default function Navbar() {
             {t("Help")}
           </li>
         </ul>
-        <div className="md:hidden">
+        <div className="lg:hidden">
           <Button
             text={t("Buy")}
             icon={ShoppingCart}
@@ -164,7 +189,6 @@ export default function Navbar() {
             className={`${locale === "en" && "rotate-180"}`}
           />
         </Link>
-
         <MenuMobile
           locale={locale}
           t={t}
@@ -173,8 +197,8 @@ export default function Navbar() {
           showPicker={showPicker}
           pickerItems={pickerItems}
           toggleCompareMode={toggleCompareMode}
-          setShowMobileMenu={setShowMobileMenu}
-          showMobileMenu={showMobileMenu}
+          setShowMenuMobileTop={setShowMenuMobileTop}
+          showMenuMobileTop={showMenuMobileTop}
         />
       </div>
       <input
@@ -192,6 +216,7 @@ export default function Navbar() {
         style={{ opacity: 0, position: "absolute", zIndex: -1 }}
         onChange={handleFileChange}
       />
+      {loading && <Loading />}
     </>
   );
 }
@@ -204,20 +229,20 @@ function MenuMobile({
   showPicker,
   pickerItems,
   toggleCompareMode,
-  setShowMobileMenu,
-  showMobileMenu,
+  setShowMenuMobileTop,
+  showMenuMobileTop,
 }) {
   const { rotateImage } = useRotateImage();
   return (
     <AnimatePresence>
-      {showMobileMenu && (
+      {showMenuMobileTop && (
         <motion.div
           key="mobileMenu"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="bg-white backdrop-blur-sm rounded-[var(--radius-10)] py-6 px-5 absolute right-0 top-[4.5rem] md:hidden shadow-lg"
+          className="bg-white backdrop-blur-sm rounded-[var(--radius-10)] py-6 px-5 absolute right-0 top-[4.5rem] lg:hidden shadow-lg"
         >
           <ul className="flex flex-col gap-y-5 min-w-[160px] relative">
             <li className="relative">
@@ -250,7 +275,7 @@ function MenuMobile({
                 <PickerMenu
                   onChoice={(choice) => {
                     handleChoice(choice);
-                    setShowMobileMenu(false);
+                    setShowMenuMobileTop(false);
                   }}
                   items={pickerItems}
                   top="0"
@@ -261,7 +286,7 @@ function MenuMobile({
             <li
               className="flex items-center gap-2 font-medium text-[14px] xl:text-[15px] cursor-pointer"
               onClick={() => {
-                setShowMobileMenu(false);
+                setShowMenuMobileTop(false);
                 toggleCompareMode();
               }}
             >
@@ -275,7 +300,7 @@ function MenuMobile({
             <li
               className="flex items-center gap-2 font-medium text-[14px] xl:text-[15px] cursor-pointer"
               onClick={() => {
-                setShowMobileMenu(false);
+                setShowMenuMobileTop(false);
                 rotateImage();
               }}
             >
@@ -284,28 +309,28 @@ function MenuMobile({
             </li>
             <li
               className="flex items-center gap-2 font-medium text-[14px] xl:text-[15px] cursor-pointer"
-              onClick={() => setShowMobileMenu(false)}
+              onClick={() => setShowMenuMobileTop(false)}
             >
               <Calculator size="20" color="#000" />
               {t("Calculator")}
             </li>
             <li
               className="flex items-center gap-2 font-medium text-[14px] xl:text-[15px] cursor-pointer"
-              onClick={() => setShowMobileMenu(false)}
+              onClick={() => setShowMenuMobileTop(false)}
             >
               <ArrowDown size="20" color="#000" />
               {t("Save")}
             </li>
             <li
               className="flex items-center gap-2 font-medium text-[14px] xl:text-[15px] cursor-pointer"
-              onClick={() => setShowMobileMenu(false)}
+              onClick={() => setShowMenuMobileTop(false)}
             >
               <Share size="20" color="#000" />
               {t("Share")}
             </li>
             <li
               className="flex items-center gap-2 font-medium text-[14px] xl:text-[15px] cursor-pointer"
-              onClick={() => setShowMobileMenu(false)}
+              onClick={() => setShowMenuMobileTop(false)}
             >
               <InfoCircle size="20" color="#000" />
               {t("Help")}

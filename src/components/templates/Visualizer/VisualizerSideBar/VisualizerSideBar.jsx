@@ -9,6 +9,7 @@ import { useImageTokenPointsStore } from "../../../../store/useImageTokenPointsS
 import api from "../../../../configs/axios";
 import Button from "../../../modules/Button/Button";
 import Loading from "../../../modules/Loading/Loading";
+import { useInfoProduct } from "../../../../store/useInfoProduct";
 export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
   const { t, locale } = useTranslation();
   const [isSearchActive, setIsSearchActive] = useState(null);
@@ -23,6 +24,10 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
   const tabs = [t("Products"), t("Favorite")];
   const [activeTab, setActiveTab] = useState(0);
   const [underlineProps, setUnderlineProps] = useState({ width: 0, left: 0 });
+  const setShowMenuMobileTop = useInfoProduct(
+    (state) => state.setShowMenuMobileTop
+  );
+  const showMenuMobileTop = useInfoProduct((state) => state.showMenuMobileTop);
   const {
     points,
     setPoints,
@@ -32,18 +37,17 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
     setActiveProductId,
   } = useImageTokenPointsStore();
   const [loading, setLoading] = useState(false);
-
+  const [LoadingProducts, setLoadingProducts] = useState(false);
   const tabRefs = useRef([]);
 
   useEffect(() => {
     const fetchData = async () => {
+      setLoadingProducts(true);
       try {
-        setLoading(true);
         const data = await getProducts();
         if (data && data[2] && data[2][locale]) {
           setFilterItems(data[2][locale]);
         }
-
         setDataProducts(data);
         if (Array.isArray(data?.[2])) {
           const { m, o } = lvl1_menu(data);
@@ -61,7 +65,7 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
         console.error("Error fetching products:", error);
         throw error;
       } finally {
-        setLoading(false);
+        setLoadingProducts(false);
       }
     };
 
@@ -104,14 +108,22 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
     try {
       setLoading(true);
       const response = await api.post("/log/newdistinction/", data);
-      if (response.status === 200) {
-        setImgPath(response.data.data?.img);
+      if (response.status === 200 && response.data.data?.img) {
+        const img = new Image();
+        img.src = response.data.data.img;
+        img.onload = () => {
+          setImgPath(response.data.data.img);
+          setLoading(false);
+        };
+        img.onerror = () => {
+          console.error("Failed to load image");
+          setLoading(false);
+        };
       }
     } catch (error) {
       console.log(error);
-      throw error;
-    } finally {
       setLoading(false);
+      throw error;
     }
   };
 
@@ -176,7 +188,12 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
       <div className=" pt-1 lg:pt-3 h-full flex flex-col gap-5 w-[95%] mx-auto rounded-t-[var(--radius-20)] lg:rounded-0 lg:mx-0 lg:w-full bg-white ">
         <div
           className=" flex justify-center wrap_arrow"
-          onClick={() => setOpenMenu(!openMenu)}
+          onClick={() => {
+            setOpenMenu(!openMenu);
+            if (showMenuMobileTop) {
+              setShowMenuMobileTop(false);
+            }
+          }}
         >
           <ArrowUp2
             size={20}
@@ -210,8 +227,7 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
             />
           </div>
-
-          <div className="mt-2 text-center text-black px-5">
+          <div className="mt-2 text-center text-black px-5 h-full">
             {activeTab === 0 && (
               <>
                 <div className="flex items-center justify-between gap-2 mb-4">
@@ -283,8 +299,8 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
                   </motion.div>
                 </div>
                 {showFilters ? (
-                  <div className="flex flex-col w-full">
-                    <div className="overflow-y-auto hide-scrollbar scrollFilter">
+                  <div className="flex flex-col w-full h-[75dvh] lg:h-[calc(100vh_-_150px)]">
+                    <div className=" overflow-y-auto hide-scrollbar  h-[calc(100%_-_250px)] lg:h-full">
                       {Object.entries(filtersItems).map(
                         ([key, values], index) => (
                           <div
@@ -299,55 +315,53 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
                               {key}
                             </h3>
 
-                            <div className=" ">
-                              <ul className="space-y-2">
-                                {values.map((v) => (
-                                  <li
-                                    key={v}
-                                    className="
-                          flex justify-between items-center gap-2 cursor-pointer
-                          rounded-lg px-2 py-1
-                          transition-colors duration-200
-                          hover:bg-gray-100 hover:text-black
-                        "
+                            <ul className="space-y-2">
+                              {values.map((v) => (
+                                <li
+                                  key={v}
+                                  className="
+                flex justify-between items-center gap-2 cursor-pointer
+                rounded-lg px-2 py-1
+                transition-colors duration-200
+                hover:bg-gray-100 hover:text-black
+              "
+                                >
+                                  <label
+                                    htmlFor={`${key}-${v}`}
+                                    className="flex justify-between mt-2 gap-2 w-full cursor-pointer"
                                   >
-                                    <label
-                                      htmlFor={`${key}-${v}`}
-                                      className="flex justify-between mt-2 gap-2 w-full cursor-pointer"
-                                    >
-                                      <span className="text-sm text-black">
-                                        {v}
-                                      </span>
-                                      <span className="custom-checkbox ">
-                                        <input
-                                          type="checkbox"
-                                          id={`${key}-${v}`}
-                                          name={key}
-                                          value={v}
-                                          checked={
-                                            selectedFilters[key]?.includes(v) ||
-                                            false
-                                          }
-                                          onChange={(e) =>
-                                            handleFilterChange(
-                                              key,
-                                              v,
-                                              e.target.checked
-                                            )
-                                          }
-                                        />
-                                        <span className="checkmark"></span>
-                                      </span>
-                                    </label>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
+                                    <span className="text-sm text-black">
+                                      {v}
+                                    </span>
+                                    <span className="custom-checkbox ">
+                                      <input
+                                        type="checkbox"
+                                        id={`${key}-${v}`}
+                                        name={key}
+                                        value={v}
+                                        checked={
+                                          selectedFilters[key]?.includes(v) ||
+                                          false
+                                        }
+                                        onChange={(e) =>
+                                          handleFilterChange(
+                                            key,
+                                            v,
+                                            e.target.checked
+                                          )
+                                        }
+                                      />
+                                      <span className="checkmark"></span>
+                                    </span>
+                                  </label>
+                                </li>
+                              ))}
+                            </ul>
                           </div>
                         )
                       )}
                     </div>
-                    <div className="hidden lg:flex items-center gap-1 flex-1">
+                    <div className="flex items-center gap-1 mt-3 shrink-0 bg-white py-2 sticky bottom-0">
                       <Button
                         text={t("Save")}
                         width="100%"
@@ -378,17 +392,28 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
                         />
                       </button>
                     )}
-                    <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-2 gap-2 overflow-y-auto hide-scrollbar h-[calc(100vh_-_380px)]  lg:h-[calc(100vh_-_190px)]">
-                      {(object.m || []).map((item) => (
-                        <ProductBox
-                          key={item.object_id}
-                          item={item}
-                          showInfo={false}
-                          onClick={() => handleClickItem(item, level)}
-                        />
-                      ))}
-                      {filteredAndAppliedProducts.length > 0 ? (
-                        <>
+                    {LoadingProducts ? (
+                      <div className="flex justify-center items-center h-[calc(100vh_-_380px)]  lg:h-[calc(100vh_-_190px)] w-full">
+                        <div className="w-8 h-8 border-2 border-gray-800 border-t-transparent rounded-full animate-spin"></div>
+                      </div>
+                    ) : (
+                      <>
+                        {filteredAndAppliedProducts.length === 0 && (
+                          <div className="h-[calc(100vh_-_380px)]  lg:h-[calc(100vh_-_190px)] flex items-center justify-between w-full">
+                            <p className="text-gray-400 text-sm col-span-2 text-center mt-10">
+                              {t("No products found")}
+                            </p>
+                          </div>
+                        )}
+                        <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-2 gap-2 overflow-y-auto hide-scrollbar h-[calc(100vh_-_400px)]  lg:h-[calc(100vh_-_190px)]">
+                          {(object.m || []).map((item) => (
+                            <ProductBox
+                              key={item.object_id}
+                              item={item}
+                              showInfo={false}
+                              onClick={() => handleClickItem(item, level)}
+                            />
+                          ))}
                           {filteredAndAppliedProducts.map((product) => (
                             <ProductBox
                               key={product.object_id}
@@ -437,19 +462,14 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
                               }}
                             />
                           ))}
-                        </>
-                      ) : (
-                        <p className="text-gray-400 text-sm col-span-2 text-center mt-10">
-                          {t("No products found")}
-                        </p>
-                      )}
-
-                      {object.m.length === 0 && object.o.length === 0 && (
-                        <p className="text-gray-400 text-sm col-span-2 text-center mt-10">
-                          {t("No products found")}
-                        </p>
-                      )}
-                    </div>
+                          {object.m.length === 0 && object.o.length === 0 && (
+                            <p className="text-gray-400 text-sm col-span-2 text-center mt-10">
+                              {t("No products found")}
+                            </p>
+                          )}
+                        </div>
+                      </>
+                    )}
                   </>
                 )}
               </>
@@ -465,4 +485,67 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
   );
 }
 
-//max-h-32 overflow-y-auto hide-scrollbar
+//  <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-2 gap-2 overflow-y-auto hide-scrollbar h-[calc(100vh_-_380px)]  lg:h-[calc(100vh_-_190px)]">
+//                         {(object.m || []).map((item) => (
+//                           <ProductBox
+//                             key={item.object_id}
+//                             item={item}
+//                             showInfo={false}
+//                             onClick={() => handleClickItem(item, level)}
+//                           />
+//                         ))}
+
+//                         {filteredAndAppliedProducts.map((product) => (
+//                           <ProductBox
+//                             key={product.object_id}
+//                             item={product}
+//                             isActive={activeProductId === product.object_id}
+//                             showInfo={true}
+//                             onClick={() => {
+//                               let checkedPoints = points.filter(
+//                                 (point) => point.checked
+//                               );
+//                               if (checkedPoints.length > 0) {
+//                                 setOpenMenu(false);
+//                                 setActiveProductId(product.object_id);
+//                                 let newPoints = points.map((point) =>
+//                                   point.checked
+//                                     ? { ...point, material: product }
+//                                     : point
+//                                 );
+//                                 setPoints(newPoints);
+
+//                                 const oldPoints = points.reduce(
+//                                   (acc, point) => {
+//                                     if (!point.checked && point.material)
+//                                       acc[point.id] = point.material.object_id;
+//                                     return acc;
+//                                   },
+//                                   {}
+//                                 );
+
+//                                 let newpostData = {
+//                                   oldPoint: oldPoints,
+//                                   point: {
+//                                     points: newPoints
+//                                       .filter((point) => point.checked)
+//                                       .map((point) => point.id),
+//                                     object_id: product.object_id,
+//                                   },
+//                                   featur_value: product.features,
+//                                   procode: product.procode,
+//                                   token,
+//                                 };
+
+//                                 ChangeTexture(newpostData);
+//                               }
+//                             }}
+//                           />
+//                         ))}
+
+//                         {object.m.length === 0 && object.o.length === 0 && (
+//                           <p className="text-gray-400 text-sm col-span-2 text-center mt-10">
+//                             {t("No products found")}
+//                           </p>
+//                         )}
+//                       </div>

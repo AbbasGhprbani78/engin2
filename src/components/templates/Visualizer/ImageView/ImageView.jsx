@@ -110,61 +110,72 @@ export default function ImageView() {
       <div
         className="relative flex justify-center items-center bg-gray-100 overflow-hidden"
         style={{
-          width: width ? `${width}px` : "auto",
-          height: height ? `${height}px` : "auto",
+          width: width ? `${width}px` : "100%",
+          height: "calc(100vh - 80px)",
           maxWidth: "100%",
-          maxHeight: "calc(100vh - 80px)",
           margin: "0 auto",
         }}
       >
-        <ReactCompareImage
-          leftImage={previousImgPath}
-          rightImage={currentImgPath}
-          sliderPositionPercentage={0.5}
-          handleSize={40}
-          aspectRatio={imageSize ? imageSize.width / imageSize.height : 1}
+        <div
           style={{
-            objectFit: "contain",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
             width: "100%",
             height: "100%",
           }}
-          handle={
-            <div
-              style={{
-                width: "40px",
-                height: "40px",
-                borderRadius: "50%",
-                border: "2px solid #fff",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                position: "relative",
-                backgroundColor: "rgba(0,0,0,0.3)",
-              }}
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                fill="white"
-                viewBox="0 0 24 24"
-                style={{ position: "absolute", left: "4px" }}
+        >
+          <ReactCompareImage
+            leftImage={previousImgPath}
+            rightImage={currentImgPath}
+            sliderPositionPercentage={0.5}
+            handleSize={40}
+            aspectRatio={imageSize ? imageSize.width / imageSize.height : 1}
+            style={{
+              maxWidth: "100%",
+              maxHeight: "100%",
+              width: "auto",
+              height: "auto",
+              objectFit: "contain",
+            }}
+            handle={
+              <div
+                style={{
+                  width: "40px",
+                  height: "40px",
+                  borderRadius: "50%",
+                  border: "2px solid #fff",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  position: "relative",
+                  backgroundColor: "rgba(0,0,0,0.3)",
+                }}
               >
-                <path d="M14 7l-5 5 5 5V7z" />
-              </svg>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                fill="white"
-                viewBox="0 0 24 24"
-                style={{ position: "absolute", right: "4px" }}
-              >
-                <path d="M10 7l5 5-5 5V7z" />
-              </svg>
-            </div>
-          }
-        />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="white"
+                  viewBox="0 0 24 24"
+                  style={{ position: "absolute", left: "4px" }}
+                >
+                  <path d="M14 7l-5 5 5 5V7z" />
+                </svg>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="white"
+                  viewBox="0 0 24 24"
+                  style={{ position: "absolute", right: "4px" }}
+                >
+                  <path d="M10 7l5 5-5 5V7z" />
+                </svg>
+              </div>
+            }
+          />
+        </div>
       </div>
     );
   }
@@ -181,6 +192,7 @@ export default function ImageView() {
             };
           }
         }}
+        panning={{ disabled: true }}
       >
         <TransformComponent>
           <>

@@ -11,11 +11,14 @@ import { uploadReadyEnvironmentImage } from "../../services/uploadReadyEnvironme
 import EnviromentImage from "../../components/modules/EnviromentImage/EnviromentImage";
 import { useInfoProduct } from "../../store/useInfoProduct";
 import { useState } from "react";
+import Loading from "../../components/modules/Loading/Loading";
 export default function Visualizer() {
   const { t, locale } = useTranslation();
   const { content } = useDialogStore();
   const { infoProduct } = useInfoProduct();
-  const [openMenu, setOpenMenu] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const openMenu = useInfoProduct((state) => state.openMenu);
+  const setOpenMenu = useInfoProduct((state) => state.setOpenMenu);
 
   return (
     <div
@@ -30,9 +33,10 @@ export default function Visualizer() {
         <ActionsBottom />
         <ImageView />
         <Modal icon={getModalIcon(content)} title={getModalTitle(content, t)}>
-          {GetModalContent(content, infoProduct, locale, t)}
+          {GetModalContent(content, infoProduct, locale, t, setLoading)}
         </Modal>
       </div>
+      {loading && <Loading />}
     </div>
   );
 }
@@ -53,9 +57,17 @@ const getModalTitle = (content, t) => {
   }
 };
 
-const GetModalContent = (content, infoProduct, locale, t) => {
-  const selectEnvironmentHandler = (number) => {
-    uploadReadyEnvironmentImage("default_img", `pic-${number}`);
+const GetModalContent = (content, infoProduct, locale, t, setLoading) => {
+  const selectEnvironmentHandler = async (number) => {
+    try {
+      setLoading(true);
+
+      await uploadReadyEnvironmentImage("default_img", `pic-${number}`);
+    } catch (error) {
+      console.error("Error changing environment:", error);
+    } finally {
+      setLoading(false);
+    }
   };
   const { setOpen } = useDialogStore();
   switch (content) {
@@ -68,7 +80,7 @@ const GetModalContent = (content, infoProduct, locale, t) => {
             <div className="flex items-center gap-2">
               <span className="font-semibold">{t("Brand")} :</span>
               <span className="font-medium">
-                {locale === "fa" ? infoProduct.fac : infoProduct?.fac_en}
+                {locale === "fa" ? infoProduct?.fac : infoProduct?.fac_en}
               </span>
             </div>
             <div className="flex items-start gap-2">
