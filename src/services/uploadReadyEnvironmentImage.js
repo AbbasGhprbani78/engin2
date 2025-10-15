@@ -35,5 +35,6 @@ export const uploadReadyEnvironmentImage = async (key, value) => {
     }
   } catch (error) {
     console.error("Upload failed:", error);
+    throw error;
   }
 };

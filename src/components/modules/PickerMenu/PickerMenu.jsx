@@ -5,6 +5,7 @@ export default function PickerMenu({
   items = [],
   top = "60px",
   isShow = false,
+  width,
 }) {
   return (
     <AnimatePresence>
@@ -18,6 +19,7 @@ export default function PickerMenu({
           className="absolute w-auto z-2 bg-white backdrop-blur-sm rounded-[var(--radius-10)] shadow-md overflow-hidden"
           style={{
             top,
+            width: width || "auto",
           }}
         >
           <div className="flex flex-col">

@@ -6,10 +6,11 @@ import { uploadReadyEnvironmentImage } from "../../../../services/uploadReadyEnv
 import EnviromentImage from "../../../modules/EnviromentImage/EnviromentImage.jsx";
 import { readyEnvironmentImages } from "../../../../dataEnvironment.js";
 import { useTranslation } from "../../../../hook/useTranslation.jsx";
-import { useLoadingStore } from "../../../../store/useLoadingStore.jsx";
+import { useState } from "react";
+import Loading from "../../../modules/Loading/Loading.jsx";
 
 export default function ReadyEnvironment() {
-  const { setLoading } = useLoadingStore();
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const selectEnvironmentHandler = async (number) => {
     try {
@@ -25,7 +26,7 @@ export default function ReadyEnvironment() {
   };
   return (
     <section className="mt-[1.8rem] md:mt-0">
-      <div className=" hidden md:block w-full pt-6">
+      <div className="hidden md:block w-full pt-6">
         <Slider>
           {readyEnvironmentImages.map((item) => (
             <SwiperSlide
@@ -40,7 +41,6 @@ export default function ReadyEnvironment() {
           ))}
         </Slider>
       </div>
-
       <div className="pre-made-grid md:hidden">
         <div className="md:hidden">
           <div className="h-auto">
@@ -84,6 +84,7 @@ export default function ReadyEnvironment() {
           </div>
         </div>
       </div>
+      {loading && <Loading />}
     </section>
   );
 }

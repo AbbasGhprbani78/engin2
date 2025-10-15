@@ -75,7 +75,7 @@ export default function ActionsBottom() {
           text={t("Add to Cart")}
           icon={ShoppingCart}
           height={36}
-          fontSize={"14px"}
+          fontSize={"12px"}
           fonticon={20}
           onClick={""}
         />

@@ -74,7 +74,7 @@ export default function HeroBanner() {
         <div className="absolute top-1/2 -translate-y-1/2 w-full z-2">
           <div className="flex flex-col px-5 md:px-8 lg:px-12 xl:px-17 items-start">
             {dataHome[0]?.logo && (
-              <div className="w-max h-[90px] lg:h-[120px]">
+              <div className="w-[100px] h-auto">
                 <img
                   src={`${BASE_API}${dataHome[0]?.logo}`}
                   className="w-full h-full"
@@ -82,7 +82,7 @@ export default function HeroBanner() {
               </div>
             )}
 
-            <h1 className="py-[1.3rem] lg:py-[2rem] text-[var(--color-2)] font-[500] w-1/2 text-justify title-banner">
+            <h1 className="py-[1.3rem] lg:pb-[2rem] lg:pt-[1.5rem] text-[var(--color-2)] font-medium w-1/2 text-justify title-banner">
               {t("Sgcwastaevpiyhi")}
             </h1>
             <div className="relative">
@@ -112,7 +112,7 @@ export default function HeroBanner() {
           width={130}
           className="h-auto"
         />
-        <h1 className="text font-medium">{t("Sgcwastaevpiyhi")}</h1>
+        <h1 className="text font-medium text-center">{t("Sgcwastaevpiyhi")}</h1>
         <div className="relative w-full">
           <Button
             text={t("Upload environment")}
@@ -129,6 +129,7 @@ export default function HeroBanner() {
             items={pickerItems}
             top="50px"
             isShow={showPicker}
+            width="50%"
           />
         </div>
       </div>

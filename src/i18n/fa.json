@@ -37,5 +37,14 @@
   "Actions": "عملیات",
   "Favorite": "مورد علاقه",
   "You have not added any products yet": "هنوز محصولی اضافه نکردید",
-  "No products found": "محصولی یافت نشد"
+  "No products found": "محصولی یافت نشد",
+  "There is no image to display yet": "هنوز تصویری برای نمایش وجود ندارد",
+  "When an image is added, it will be displayed here": "وقتی تصویری اضافه شود، اینجا نمایش داده خواهد شد",
+  "Loading": "درحال بارگذاری",
+  "Internet connection is not established": "اتصال اینترنت برقرار نیست",
+  "Please check your internet connection and try again": "لطفاً اتصال اینترنت خود را بررسی کنید و مجدداً تلاش نمایید",
+  "Try again": "تلاش مجدد",
+  "Delete Filter": "حذف فیلتر",
+  "ُSave": "ذخیره",
+  "Help": "راهنما"
 }

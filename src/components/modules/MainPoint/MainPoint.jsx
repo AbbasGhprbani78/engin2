@@ -1,4 +1,5 @@
 import { Layer, Grid1 } from "iconsax-react";
+import { useTranslation } from "../../../hook/useTranslation";
 export default function MainPoint({
   type,
   x,
@@ -21,6 +22,7 @@ export default function MainPoint({
     setPoints(updated);
   };
 
+  const { t } = useTranslation();
   return (
     <div
       onClick={toggleAll}
@@ -29,13 +31,13 @@ export default function MainPoint({
       }`}
       style={{
         top: y - 15,
-        left: x + 25,
+        left: x + 15,
         backgroundColor: allChecked ? "#000" : "white",
         color: allChecked ? "white" : "#374151",
       }}
     >
       <span className={`text-sm ${allChecked ? " font-bold" : "text-black"}`}>
-        {type === "floor" ? "کف" : "دیوار"}
+        {type === "floor" ? t("Floor") : t("Wall")}
       </span>
       {type === "floor" ? (
         <Layer

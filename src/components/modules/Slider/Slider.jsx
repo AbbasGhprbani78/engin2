@@ -1,5 +1,5 @@
 import { Swiper } from "swiper/react";
-import { Autoplay } from "swiper/modules";
+import { Autoplay, Mousewheel } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -15,7 +15,8 @@ export default function Slider({
   return (
     <Swiper
       spaceBetween={spaceBetween}
-      modules={[Autoplay]}
+      modules={[Autoplay, Mousewheel]}
+      mousewheel={{ forceToAxis: true }}
       loop={loop}
       speed={speed}
       dir={locale}

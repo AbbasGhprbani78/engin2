@@ -1,4 +1,5 @@
 import MainPoint from "../MainPoint/MainPoint";
+import { Add } from "iconsax-react";
 export default function Point({
   point,
   width,
@@ -33,20 +34,22 @@ export default function Point({
     <>
       <div
         onClick={handleClick}
-        className={`absolute transition-all duration-200 ${
-          showPoints ? "opacity-100" : "opacity-0"
-        }`}
+        className={`
+        absolute flex items-center justify-center
+        transition-all duration-200
+        cursor-pointer
+      `}
         style={{
-          top: y - 10,
-          left: x - 10,
-          width: 20,
-          height: 20,
+          top: y - 20,
+          left: x - 20,
+          width: 25,
+          height: 25,
           borderRadius: "50%",
-          border: "2px solid #000",
-          backgroundColor: isChecked ? "#000" : "white",
-          cursor: "pointer",
+          backgroundColor: isChecked ? "#000" : "#fff",
         }}
-      ></div>
+      >
+        <Add size="20" color={isChecked ? "#fff" : "#000"} />
+      </div>
 
       {isMain && (
         <MainPoint

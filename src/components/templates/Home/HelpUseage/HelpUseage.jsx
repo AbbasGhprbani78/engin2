@@ -10,7 +10,7 @@ export default function HelpUseage() {
           >
             <div className="flex flex-col gap-[1rem] lg:w-[35vw]">
               <div className="flex items-center gap-2">
-                <span className="h-[30px] w-[30px] md:h-[40px] md:w-[40px] rounded-full flex items-center justify-center font-medium md:text-[1.3rem] bg-[var(--color-1)] text-[var(--color-2)]">
+                <span className="h-[30px] w-[30px]  rounded-full flex items-center justify-center font-bold bg-[var(--color-1)] text-[var(--color-2)]">
                   {i + 1}
                 </span>
                 <p className="subtitle">لورم ایپسوم متن</p>

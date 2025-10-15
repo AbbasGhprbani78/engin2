@@ -34,5 +34,14 @@
   "Actions": "Actions",
   "Favorite": "Favorite",
   "You have not added any products yet": "You have not added any products yet",
-  "No products found": "No products found"
+  "No products found": "No products found",
+  "There is no image to display yet": "There is no image to display yet",
+  "When an image is added, it will be displayed here": "When an image is added, it will be displayed here",
+  "Loading": "Loading",
+  "Internet connection is not established": "Internet connection is not established",
+  "Please check your internet connection and try again": "Please check your internet connection and try again",
+  "Try again": "Try again",
+  "Delete Filter": "Delete Filter",
+  "ُSave": "ُSave",
+  "Help": "Help"
 }

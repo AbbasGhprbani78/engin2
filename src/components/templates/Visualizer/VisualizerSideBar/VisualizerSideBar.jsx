@@ -8,8 +8,7 @@ import { lvl1_menu, lvl2_menu, lvl3_menu } from "../../../../utils/checkType";
 import { useImageTokenPointsStore } from "../../../../store/useImageTokenPointsStore";
 import api from "../../../../configs/axios";
 import Button from "../../../modules/Button/Button";
-import { useLoadingStore } from "../../../../store/useLoadingStore";
-
+import Loading from "../../../modules/Loading/Loading";
 export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
   const { t, locale } = useTranslation();
   const [isSearchActive, setIsSearchActive] = useState(null);
@@ -32,7 +31,7 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
     activeProductId,
     setActiveProductId,
   } = useImageTokenPointsStore();
-  const { setLoading } = useLoadingStore();
+  const [loading, setLoading] = useState(false);
 
   const tabRefs = useRef([]);
 
@@ -60,6 +59,7 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
         }
       } catch (error) {
         console.error("Error fetching products:", error);
+        throw error;
       } finally {
         setLoading(false);
       }
@@ -109,6 +109,7 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
       }
     } catch (error) {
       console.log(error);
+      throw error;
     } finally {
       setLoading(false);
     }
@@ -294,11 +295,11 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
                                 : ""
                             }`}
                           >
-                            <h3 className="text-base font-semibold text-gray-800 my-3">
+                            <h3 className="text-sm font-bold text-gray-800 my-3 text-start">
                               {key}
                             </h3>
 
-                            <div className="max-h-32 overflow-y-auto hide-scrollbar ">
+                            <div className=" ">
                               <ul className="space-y-2">
                                 {values.map((v) => (
                                   <li
@@ -348,12 +349,12 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
                     </div>
                     <div className="hidden lg:flex items-center gap-1 flex-1">
                       <Button
-                        text={"ذخیره"}
+                        text={t("Save")}
                         width="100%"
                         onClick={() => setShowFilters(false)}
                       />
                       <Button
-                        text={"حذف فیلترها"}
+                        text={t("Delete Filter")}
                         width="100%"
                         backgroundColor="#fff"
                         color="#000"
@@ -386,50 +387,62 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
                           onClick={() => handleClickItem(item, level)}
                         />
                       ))}
-                      {filteredAndAppliedProducts.map((product) => (
-                        <ProductBox
-                          key={product.object_id}
-                          item={product}
-                          isActive={activeProductId === product.object_id}
-                          showInfo={true}
-                          onClick={() => {
-                            let checkedPoints = points.filter(
-                              (point) => point.checked
-                            );
-                            if (checkedPoints.length > 0) {
-                              setOpenMenu(false);
-                              setActiveProductId(product.object_id);
-                              let newPoints = points.map((point) =>
-                                point.checked
-                                  ? { ...point, material: product }
-                                  : point
-                              );
-                              setPoints(newPoints);
+                      {filteredAndAppliedProducts.length > 0 ? (
+                        <>
+                          {filteredAndAppliedProducts.map((product) => (
+                            <ProductBox
+                              key={product.object_id}
+                              item={product}
+                              isActive={activeProductId === product.object_id}
+                              showInfo={true}
+                              onClick={() => {
+                                let checkedPoints = points.filter(
+                                  (point) => point.checked
+                                );
+                                if (checkedPoints.length > 0) {
+                                  setOpenMenu(false);
+                                  setActiveProductId(product.object_id);
+                                  let newPoints = points.map((point) =>
+                                    point.checked
+                                      ? { ...point, material: product }
+                                      : point
+                                  );
+                                  setPoints(newPoints);
 
-                              const oldPoints = points.reduce((acc, point) => {
-                                if (!point.checked && point.material)
-                                  acc[point.id] = point.material.object_id;
-                                return acc;
-                              }, {});
+                                  const oldPoints = points.reduce(
+                                    (acc, point) => {
+                                      if (!point.checked && point.material)
+                                        acc[point.id] =
+                                          point.material.object_id;
+                                      return acc;
+                                    },
+                                    {}
+                                  );
 
-                              let newpostData = {
-                                oldPoint: oldPoints,
-                                point: {
-                                  points: newPoints
-                                    .filter((point) => point.checked)
-                                    .map((point) => point.id),
-                                  object_id: product.object_id,
-                                },
-                                featur_value: product.features,
-                                procode: product.procode,
-                                token,
-                              };
+                                  let newpostData = {
+                                    oldPoint: oldPoints,
+                                    point: {
+                                      points: newPoints
+                                        .filter((point) => point.checked)
+                                        .map((point) => point.id),
+                                      object_id: product.object_id,
+                                    },
+                                    featur_value: product.features,
+                                    procode: product.procode,
+                                    token,
+                                  };
 
-                              ChangeTexture(newpostData);
-                            }
-                          }}
-                        />
-                      ))}
+                                  ChangeTexture(newpostData);
+                                }
+                              }}
+                            />
+                          ))}
+                        </>
+                      ) : (
+                        <p className="text-gray-400 text-sm col-span-2 text-center mt-10">
+                          {t("No products found")}
+                        </p>
+                      )}
 
                       {object.m.length === 0 && object.o.length === 0 && (
                         <p className="text-gray-400 text-sm col-span-2 text-center mt-10">
@@ -447,6 +460,9 @@ export default function VisualizerSideBar({ setOpenMenu, openMenu }) {
           </div>
         </div>
       </div>
+      {loading && <Loading />}
     </>
   );
 }
+
+//max-h-32 overflow-y-auto hide-scrollbar

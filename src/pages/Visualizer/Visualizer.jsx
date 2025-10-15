@@ -63,8 +63,8 @@ const GetModalContent = (content, infoProduct, locale, t) => {
       return <div className="">مدل 1</div>;
     case 2:
       return (
-        <div className="flex items-stretch justify-between gap-3 pt-4  w-[45vw] xl:w-[30vw]">
-          <div className="flex flex-col gap-5 w-1/2">
+        <div className="flex flex-col md:flex-row items-center md:items-stretch justify-between gap-3 pt-4 w-[80vw] sm:w-[60vw] md:w-[55vw] lg:min-w-[508px] xl:min-w-auto xl:max-w-[520px] xl:w-[30vw]">
+          <div className="flex flex-col gap-5 w-full md:w-1/2 order-2 md:order-1">
             <div className="flex items-center gap-2">
               <span className="font-semibold">{t("Brand")} :</span>
               <span className="font-medium">
@@ -110,7 +110,7 @@ const GetModalContent = (content, infoProduct, locale, t) => {
               </div>
             )}
           </div>
-          <div className="w-1/2">
+          <div className="w-1/2 order-1 md:order-2">
             <img
               src={infoProduct?.ticon}
               className="object-cover w-full h-full rounded-[var(--radius-10)]"

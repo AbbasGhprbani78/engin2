@@ -6,8 +6,8 @@ import {
   Calculator,
   Camera,
   Gallery,
-  Home,
   Home2,
+  InfoCircle,
   More,
   Refresh2,
   Share,
@@ -72,7 +72,7 @@ export default function Navbar() {
   const isDesktop = useWindowWidth();
   const pickerItems = useMemo(() => {
     const baseItems = [
-      { label: t("Ready environments"), value: "preset", icon: Home },
+      { label: t("Ready environments"), value: "preset", icon: Home2 },
       { label: t("Gallery"), value: "gallery", icon: Gallery },
     ];
 
@@ -100,7 +100,17 @@ export default function Navbar() {
             >
               <Home2 size="20" color="#000" />
               {t("Change Environment")}
-              <ArrowDown2 size="20" color="#000" />
+              <ArrowDown2
+                size="20"
+                color="#000"
+                className={`transition-transform duration-300 ${
+                  showPicker
+                    ? locale === "fa"
+                      ? "rotate-180"
+                      : "-rotate-180"
+                    : "rotate-0"
+                }`}
+              />
             </div>
             <PickerMenu
               onChoice={handleChoice}
@@ -127,6 +137,10 @@ export default function Navbar() {
           <li className="flex items-center gap-2 font-medium text-[12px] xl:text-[15px] cursor-pointer">
             <Share size="20" color="#000" />
             {t("Share")}
+          </li>
+          <li className="flex items-center gap-2 font-medium text-[12px] xl:text-[15px] cursor-pointer">
+            <InfoCircle size="20" color="#000" />
+            {t("Help")}
           </li>
         </ul>
         <div className="md:hidden">
@@ -288,6 +302,13 @@ function MenuMobile({
             >
               <Share size="20" color="#000" />
               {t("Share")}
+            </li>
+            <li
+              className="flex items-center gap-2 font-medium text-[14px] xl:text-[15px] cursor-pointer"
+              onClick={() => setShowMobileMenu(false)}
+            >
+              <InfoCircle size="20" color="#000" />
+              {t("Help")}
             </li>
           </ul>
         </motion.div>

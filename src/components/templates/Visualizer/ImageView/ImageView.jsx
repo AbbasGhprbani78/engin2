@@ -5,6 +5,7 @@ import { useCompareStore } from "../../../../store/useCompareStore";
 import ReactCompareImage from "react-compare-image";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import { useZoomStore } from "../../../../store/useZoomStore";
+import { useTranslation } from "../../../../hook/useTranslation";
 export default function ImageView() {
   const imgPath = useImageTokenPointsStore((state) => state.imgPath);
   const points = useImageTokenPointsStore((state) => state.points);
@@ -20,6 +21,7 @@ export default function ImageView() {
   const [showPoints, setShowPoints] = useState(true);
   const [isImageLoading, setIsImageLoading] = useState(true);
   const { setZoomActions } = useZoomStore();
+  const { t } = useTranslation();
 
   const handleSceneSize = (imgSize) => {
     if (!imgSize) return;
@@ -77,8 +79,29 @@ export default function ImageView() {
 
   if (!currentImgPath)
     return (
-      <div className="flex justify-center items-center h-[calc(100vh-69.6px)] bg-gray-100">
-        <p className="text-gray-500">📷 تصویری برای نمایش وجود ندارد</p>
+      <div className="flex flex-col justify-center items-center h-[calc(100vh-69.6px)] bg-gray-50 text-center p-6">
+        <div className="  p-8 flex flex-col items-center gap-4">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-16 h-16 text-gray-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={1.5}
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M3 16.5V8.25A2.25 2.25 0 015.25 6h13.5A2.25 2.25 0 0121 8.25V16.5M3 16.5l4.5-4.5 3 3L16.5 9l4.5 4.5M3 16.5l.72.72c.44.44 1.14.44 1.58 0L9.75 13.5l3 3L16.5 12l4.5 4.5"
+            />
+          </svg>
+          <p className="text-gray-600 font-medium text-lg">
+            {t("There is no image to display yet")}
+          </p>
+          <p className="text-gray-400 text-sm">
+            {t("When an image is added, it will be displayed here")}
+          </p>
+        </div>
       </div>
     );
 
